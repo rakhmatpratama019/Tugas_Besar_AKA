@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogN Explorers | Binary Search Destinasi Wisata Indonesia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav"><a class="brand" href="#top">LogN Explorers</a>
+<div><a href="#jelajah">Jelajah</a><a href="#benchmark">Benchmark</a><a href="#teori">Teori</a><a href="#tim">Tim</a></div></nav>
+
+<header id="top" class="hero">
+<div class="chips" aria-hidden="true"></div>
+<div class="hero-in">
+<p class="tag">Tugas Besar Analisis Kompleksitas Algoritma | Topik 104</p>
+<h1>Seberapa cepat kita menemukan <em>destinasi wisata</em> di antara ratusan pilihan?</h1>
+<p class="lead">Binary Search iteratif melawan rekursif, diuji pada data wisata Indonesia yang terurut berdasarkan rating dan jumlah kunjungan.</p>
+<div class="cta"><a class="btn" href="#jelajah">Coba pencarian</a><a class="btn ghost" href="#benchmark">Lihat benchmark</a></div>
+<div class="stats">
+<div><b data-to="437">0</b><span>destinasi</span></div><div><b data-to="5">0</b><span>kota</span></div>
+<div><b data-to="10000">0</b><span>ulasan</span></div><div><b>O(log n)</b><span>kompleksitas</span></div></div>
+</div>
+</header>
+
+<main>
+<section id="jelajah" class="rv">
+<h2>Jelajah: cari destinasi dengan Binary Search</h2>
+<p class="sub">Pilih destinasi, lalu tonton bagaimana pencarian menyempitkan ruang cari separuh demi separuh. Bilah mewakili 437 destinasi dari rating terendah (kiri) ke tertinggi (kanan).</p>
+<div class="panel">
+<div class="row">
+<div class="grow"><label for="q">Destinasi yang dicari</label><input id="q" list="dl" placeholder="Ketik nama, mis. Monumen Nasional"><datalist id="dl"></datalist></div>
+<div class="btns"><button id="rand" class="sec">Acak</button><button id="bestb" class="sec">Best case</button><button id="worstb" class="sec">Worst case</button></div>
+</div>
+<div class="seg" role="tablist" aria-label="Tampilan algoritma"><button class="on" data-m="iter">Iteratif</button><button data-m="rec">Rekursif</button></div>
+<canvas id="viz" width="1000" height="220" aria-label="Visualisasi Binary Search"></canvas>
+<div class="legend"><i class="k0"></i>di luar ruang cari<i class="k1"></i>ruang cari<i class="k2"></i>elemen tengah (mid)<i class="k3"></i>ditemukan</div>
+<div class="row"><div class="btns"><button id="play">Putar</button><button id="step" class="sec">Langkah berikut</button><button id="reset" class="sec">Ulang</button></div>
+<div class="grow"><label for="spd">Kecepatan</label><input id="spd" type="range" min="1" max="5" value="3"></div></div>
+<div class="grid2"><div id="state" class="box" aria-live="polite"></div><div id="res" class="box"></div></div>
+</div>
+</section>
+
+<section id="benchmark" class="rv">
+<h2>Benchmark running time</h2>
+<p class="sub">Ukur sendiri: tentukan algoritma dan ukuran input, lalu bandingkan waktu per pencarian pada best case dan worst case.</p>
+<div class="panel">
+<div class="ctl">
+<div><label for="algo">Algoritma</label><select id="algo"><option value="both">Iteratif dan Rekursif (bandingkan)</option><option value="iter">Iteratif saja</option><option value="rec">Rekursif saja</option></select></div>
+<div><label for="sizes">Ukuran input n (pisahkan koma)</label><input id="sizes" value="1, 10, 50, 100, 250, 437, 1000, 2500, 5000, 7500, 10000"><small>Maks 99.999. n di atas 437 memakai data asli yang diperbanyak.</small></div>
+<div><label for="reps">Pengulangan per pengukuran</label><select id="reps"><option value="20000">20.000 (cepat)</option><option value="100000" selected>100.000 (disarankan)</option><option value="300000">300.000 (stabil)</option></select></div>
+</div>
+<div class="btns"><button id="run">Jalankan pengujian</button><button id="csv" class="sec" disabled>Unduh CSV</button></div>
+<div class="bar"><div id="prog"></div></div><p id="status" role="status">Tekan "Jalankan pengujian".</p>
+<div id="kpi" class="kpi"></div>
+<div class="wrap"><table id="tbl"><thead><tr><th>n</th><th>Skenario</th><th>Iteratif (ns)</th><th>Rekursif (ns)</th><th>Rek / Iter</th><th>Langkah</th><th>&lfloor;log&#8322; n&rfloor;+1</th></tr></thead><tbody></tbody></table></div>
+<div class="charts"><canvas id="c_best" width="520" height="340"></canvas><canvas id="c_worst" width="520" height="340"></canvas></div>
+</div>
+</section>
+
+<section id="teori" class="rv">
+<h2>Teori singkat</h2>
+<div class="cards">
+<article><h3>Iteratif</h3><p>Satu perulangan, variabel lo dan hi diperbarui.</p><b>T(n) = c(&lfloor;log&#8322; n&rfloor;+1) = &Theta;(log n)</b><p>Memori O(1)</p></article>
+<article><h3>Rekursif</h3><p>Relasi rekurens T(n) = T(n/2) + c, selesai dengan substitusi atau Teorema Master kasus 2.</p><b>&Theta;(log n)</b><p>Memori O(log n) untuk stack</p></article>
+<article><h3>Best case</h3><p>Target tepat di tengah, ditemukan pada pembandingan pertama.</p><b>&Theta;(1)</b></article>
+</div>
+<div class="panel"><div class="seg" id="codetabs"><button class="on" data-c="iter">Kode iteratif</button><button data-c="rec">Kode rekursif</button></div><pre id="code"></pre></div>
+</section>
+</main>
+
+<footer id="tim"><h2>Group LogN Explorers</h2>
+<p>Ahmad Luthfi Habibie (109082500190) | Muhammad Haidar Az Zacky (109082530035) | Rakhmat Pratama (109082530037)</p>
+<p>Analisis Kompleksitas Algoritma, Fakultas Informatika, Telkom University. Dataset: Indonesia Tourism Destination (Kaggle).</p></footer>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
